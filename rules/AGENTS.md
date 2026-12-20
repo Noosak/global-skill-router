@@ -44,6 +44,10 @@ Two-step update discipline:
 - **Parallel tests & workers**: Use `Workspace: "share"|"branch"` for concurrent
   writers; bind ephemeral ports (`127.0.0.1:0`) and `TempDir`/PID-scoped IPC
   in automated tests; guard physical HIL hardware with an exclusive OS file lock.
+- **Boundary abstention**: Respect each skill's `Boundary & Stop Conditions`;
+  emit `[OUT_OF_BOUNDARY]`, `[BLOCKED_SPEC_UNANCHORED]`, or
+  `[BLOCKED_MISSING_PREREQ]` instead of guessing unanchored specs or faking
+  missing tools/hardware.
 
 ## Local Domain & MCP Routing Table
 
