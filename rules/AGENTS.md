@@ -5,37 +5,45 @@ trigger: always_on
 # Local Domain & MCP Auto-Routing Extension
 
 > Core rigor, review gates, and formal routing live in `architecture-review`
-> (`rules/AGENTS.md`). This rule extends domain/MCP routing and GitHub sync
-> discipline for installed plugins. Workspace `AGENTS.md`/`GEMINI.md` overrides
-> conflicting clauses only.
+> (`rules/AGENTS.md`). This rule extends domain/MCP routing, superproject sync
+> discipline, and parallel conflict isolation. Workspace `AGENTS.md`/`GEMINI.md`
+> overrides conflicting clauses only.
 
-## GitHub-Synced Plugin Repositories
+## GitHub-Synced Superproject & 9 Submodules
 
-Nine portable plugin repositories live in place and sync with GitHub (`Noosak/*`):
-- `formal-verification` ↔ `Noosak/formal-verification`
-- `architecture-review` ↔ `Noosak/architecture-review`
-- `hardware-pcb-dev` ↔ `Noosak/hardware-pcb-dev`
-- `systems-lang-dev` ↔ `Noosak/systems-lang-dev`
-- `esp-idf-freertos-dev` ↔ `Noosak/esp-idf-freertos-dev`
-- `zephyr-linux-dev` ↔ `Noosak/zephyr-linux-dev`
-- `embedded-debug-re` ↔ `Noosak/embedded-debug-re`
-- `pstack-essentials` ↔ `Noosak/pstack-essentials`
-- `global-skill-router` ↔ `Noosak/global-skill-router`
+`~/.gemini/config/plugins` is the `Noosak/antigravity-plugins` superproject
+tracking 9 portable `Noosak/*` Git submodules (`../<name>.git`, `branch = main`):
+- `formal-verification`, `architecture-review`, `hardware-pcb-dev`
+- `systems-lang-dev`, `esp-idf-freertos-dev`, `zephyr-linux-dev`
+- `embedded-debug-re`, `pstack-essentials`, `global-skill-router`
 
-Update discipline:
-1. **Edit in place**: Never use shadow copies or NTFS junctions.
-2. **Fetch first**: Before editing (or on status checks), run
-   `git fetch origin && git status -sb` and report local/ahead/behind state.
-3. **Script-first & budgets**: Encode mechanical checks in scripts + tests;
-   keep `rules/AGENTS.md < 5.8 KB` & `< 400` chars/line, `.md < 600` chars/line,
-   `.py < 800` lines, and strict LF (`\n`, zero `\r`).
-4. **Gate & push**: Confirm `core.hooksPath=.githooks`, run
-   `python -B <repo>/scripts/verify_plugin.py` (`0` failures, `0` skipped,
-   `preflight_sanitize.py --check-skill-decoupling` = `0 findings`), commit as
-   `Noosak` noreply without skipping hooks, and immediately `git push origin main`.
-5. **Local-only separation**: Keep `mcp_config.json`, `venvs/`, `.venv/`, tokens,
-   local paths, and OS-wrapper pins gitignored; machine-local plugins (e.g.,
-   `gitea-ops`) stay local-only and are never pushed to GitHub.
+Two-step update discipline:
+1. **Edit in place**: Never use shadow copies or junctions.
+2. **Fetch first**: Run `git fetch origin && git status -sb` before editing or
+   on status checks; report local, ahead, or behind state upfront.
+3. **Child first, then superproject**: Verify (`scripts/verify_plugin.py`),
+   commit as `Noosak` noreply (never skip hooks), and `git push origin main`
+   inside each modified submodule **before** running
+   `python -B scripts/manage_submodules.py verify` and pushing updated gitlink(s)
+   from the superproject. Never record an unpushed child SHA in the superproject.
+4. **Budgets & local-only separation**: Keep `rules/AGENTS.md < 5.8 KB` & `< 400`
+   chars/line, `.md < 600` chars/line, `.py < 800` lines, and strict LF. Keep
+   `mcp_config.json`, `venvs/`, `.venv/`, tokens, and local-only plugins
+   (e.g., `gitea-ops`) gitignored and never pushed to GitHub.
+
+## Tiered Delegation & Parallel Conflict Isolation
+
+- **Executor briefs (`Helium`/worker)**: Freeze symmetric lifecycles
+  (`acquire/connect <-> release/isolate/finally`), bound scope to `1-3` files,
+  and list exact 1-command verification gates.
+- **Reviewers (`Neon`/`interrogate`)**: Operate strictly read-only on target
+  repos (`0` git mutations or in-tree temp writes), run `diff_gate_triage.py`,
+  and emit **`[ESCALATE_TO_PLANNER]`** on: `(a)` `0->1` ADR/capacity redesign,
+  `(b)` first-time/vacuous TLA+/Z3 spec work, `(c)` multi-physics/SI fault
+  bisection lacking hardware proof, or `(d)` `>=2` non-converging rework rounds.
+- **Parallel tests & workers**: Use `Workspace: "share"|"branch"` for concurrent
+  writers; bind ephemeral ports (`127.0.0.1:0`) and `TempDir`/PID-scoped IPC
+  in automated tests; guard physical HIL hardware with an exclusive OS file lock.
 
 ## Local Domain & MCP Routing Table
 
