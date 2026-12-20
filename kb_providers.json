@@ -1,0 +1,187 @@
+{
+  "schema_version": 1,
+  "registry": "global-skill-router",
+  "providers": [
+    {
+      "id": "systems-arch-patterns",
+      "title": "Systems Architecture, Sans-I/O & Concurrency Reference Sources",
+      "match_paths": ["transport", "session", "pool", "ring", "ipc", "daemon", "reactor", "adr"],
+      "match_tokens": ["SlotId", "epoch", "generation", "RetryBudget", "BufReader", "BufWriter", "SPSC", "MPSC"],
+      "query_tags": ["architecture", "sans-io", "ring", "pool", "slot", "epoch", "teardown", "backpressure", "ipc", "reactor"],
+      "sources": [
+        {
+          "kind": "mcp_repo",
+          "plugin": "zephyr-linux-dev",
+          "server": "zephyr-linux-dev_deepwiki",
+          "targets": ["smoltcp-rs/smoltcp", "tokio-rs/tokio", "crossbeam-rs/crossbeam"]
+        },
+        {
+          "kind": "mcp_tool",
+          "plugin": "systems-lang-dev",
+          "server": "systems-lang-dev_docs_rs",
+          "detail": "Crate/trait signatures & safety contracts"
+        },
+        {
+          "kind": "workspace_glob",
+          "globs": ["docs/adr/*.md", "adr/*.md", "ARCHITECTURE.md"]
+        }
+      ],
+      "unanchored_stop": "[BLOCKED_SPEC_UNANCHORED]"
+    },
+    {
+      "id": "debug-probes-and-usb",
+      "title": "ARM ADIv5/v6, RISC-V Debug Module & USB 2.0 Transport Sources",
+      "match_paths": ["swd", "jtag", "adi", "dap", "rvdm", "riscv", "dmi", "sba", "usb", "winusb", "usbip"],
+      "match_tokens": ["DPIDR", "DPACC", "APACC", "ORUNDETECT", "STICKYERR", "dtmcs", "dmistat", "sbcs", "progbuf", "wMaxPacketSize", "CMSIS"],
+      "query_tags": ["swd", "jtag", "adi", "adiv5", "adiv6", "rvdm", "riscv", "dmi", "sba", "progbuf", "cmsis-dap", "winusb", "usbip", "tinyusb"],
+      "sources": [
+        {
+          "kind": "mcp_repo",
+          "plugin": "zephyr-linux-dev",
+          "server": "zephyr-linux-dev_deepwiki",
+          "targets": ["probe-rs/probe-rs", "openocd-org/openocd", "hathach/tinyusb", "cherry-embedded/CherryUSB"]
+        },
+        {
+          "kind": "mcp_tool",
+          "plugin": "embedded-debug-re",
+          "server": "embedded-debug-re_rea",
+          "detail": "inspect_pcap_capture / decode_signal_recording"
+        },
+        {
+          "kind": "workspace_glob",
+          "globs": ["engineering-howto/debug-protocols/*.md", "datasheets/*.pdf", "*.svd", "svd/*.svd"]
+        }
+      ],
+      "unanchored_stop": "[BLOCKED_SPEC_UNANCHORED]"
+    },
+    {
+      "id": "espressif-soc-and-freertos",
+      "title": "Espressif ESP-IDF SoC TRM & SMP FreeRTOS Sources",
+      "match_paths": ["sdkconfig", "esp32", "iram", "gdma", "freertos"],
+      "match_tokens": ["esp_err_t", "IRAM_ATTR", "DRAM_ATTR", "MALLOC_CAP_DMA", "GPIO_STRAP_REG", "xTaskCreate", "FromISR", "portENTER_CRITICAL"],
+      "query_tags": ["esp-idf", "esp32", "esp32s3", "esp32c3", "iram", "gdma", "spi", "freertos", "usb-otg"],
+      "sources": [
+        {
+          "kind": "mcp_tool",
+          "plugin": "esp-idf-freertos-dev",
+          "server": "esp-idf-freertos-dev_espressif_docs",
+          "detail": "search_espressif_sources (official TRM/IDF docs)"
+        },
+        {
+          "kind": "mcp_repo",
+          "plugin": "zephyr-linux-dev",
+          "server": "zephyr-linux-dev_deepwiki",
+          "targets": ["espressif/esp-idf", "FreeRTOS/FreeRTOS-Kernel"]
+        },
+        {
+          "kind": "local_compile_db",
+          "plugin": "systems-lang-dev",
+          "servers": ["systems-lang-dev_serena", "zephyr-linux-dev_fw_context"],
+          "detail": "build/compile_commands.json & build/config/sdkconfig.h"
+        },
+        {
+          "kind": "workspace_glob",
+          "globs": ["engineering-howto/esp32*/*.md", "*.svd", "datasheets/*.pdf"]
+        }
+      ],
+      "unanchored_stop": "[BLOCKED_SPEC_UNANCHORED]"
+    },
+    {
+      "id": "zephyr-and-linux-systems",
+      "title": "Zephyr RTOS, Devicetree & Linux Kernel/POSIX Sources",
+      "match_paths": ["zephyr", "dts", "Kconfig", "prj.conf", "ioctl", "netlink"],
+      "match_tokens": ["DEVICE_DT_INST_DEFINE", "DT_DRV_COMPAT", "k_work", "k_spinlock", "GFP_KERNEL", "EPROBE_DEFER", "nl80211"],
+      "query_tags": ["zephyr", "devicetree", "kconfig", "linux", "kernel", "posix", "driver", "usb-gadget"],
+      "sources": [
+        {
+          "kind": "mcp_tool",
+          "plugin": "zephyr-linux-dev",
+          "server": "zephyr-linux-dev_zephyr_docs",
+          "detail": "search_zephyr_knowledge_sources"
+        },
+        {
+          "kind": "mcp_tool",
+          "plugin": "zephyr-linux-dev",
+          "server": "zephyr-linux-dev_manpage",
+          "detail": "POSIX/Linux kernel manuals"
+        },
+        {
+          "kind": "mcp_repo",
+          "plugin": "zephyr-linux-dev",
+          "server": "zephyr-linux-dev_deepwiki",
+          "targets": ["zephyrproject-rtos/zephyr"]
+        },
+        {
+          "kind": "local_compile_db",
+          "plugin": "zephyr-linux-dev",
+          "servers": ["zephyr-linux-dev_fw_context", "systems-lang-dev_serena"],
+          "detail": "compile_commands.json & build/zephyr/zephyr.dts"
+        }
+      ],
+      "unanchored_stop": "[BLOCKED_SPEC_UNANCHORED]"
+    },
+    {
+      "id": "systems-codegen-and-bench",
+      "title": "Rust/C/C++ Semantic Codegen, Assembly & Empirical Bench Sources",
+      "match_paths": ["bench", "perf", "cosim", "sim", "ffi"],
+      "match_tokens": ["THROUGHPUT", "PPS", "p99", "elapsed_ms", "extern \"C\"", "__attribute__"],
+      "query_tags": ["rust", "cpp", "codegen", "assembly", "ffi", "benchmark", "profiling", "hil", "sil"],
+      "sources": [
+        {
+          "kind": "local_compile_db",
+          "plugin": "systems-lang-dev",
+          "servers": ["systems-lang-dev_serena", "zephyr-linux-dev_fw_context"],
+          "detail": "LSP symbols, callers & active #ifdefs"
+        },
+        {
+          "kind": "mcp_tool",
+          "plugin": "systems-lang-dev",
+          "server": "systems-lang-dev_docs_rs",
+          "detail": "Rust crate API & safety docs"
+        },
+        {
+          "kind": "mcp_tool",
+          "plugin": "systems-lang-dev",
+          "server": "systems-lang-dev_compiler_explorer",
+          "detail": "Assembly & target codegen verification"
+        },
+        {
+          "kind": "workspace_glob",
+          "globs": ["engineering-howto/bench-and-tooling/*.md"]
+        }
+      ],
+      "unanchored_stop": "[BLOCKED_SPEC_UNANCHORED]"
+    },
+    {
+      "id": "hardware-pcb-and-analog",
+      "title": "Hardware SSOT, Worst-Case Z3, SPICE & KiCad Sign-Off Sources",
+      "match_paths": ["board_spec", "power_tree", "pinmux", "kicad_sch", "kicad_pcb", "kicad_dru", ".cir", ".s2p", ".s4p"],
+      "match_tokens": ["derating", "txlineMicrostrip", "ngspice", "kicad-cli"],
+      "query_tags": ["hardware", "pcb", "kicad", "spice", "ngspice", "power", "impedance", "pinmux", "derating"],
+      "sources": [
+        {
+          "kind": "mcp_tool",
+          "plugin": "formal-verification",
+          "server": "formal-verification_z3_smt",
+          "detail": "prove_property / prove_batch worst-case corners"
+        },
+        {
+          "kind": "local_script",
+          "plugin": "hardware-pcb-dev",
+          "scripts": ["scripts/ssot_z3_check.py", "scripts/ngspice_dll_runner.py", "scripts/kicad_audit.py"]
+        },
+        {
+          "kind": "mcp_tool",
+          "plugin": "cad",
+          "server": "cad_cad",
+          "detail": "gemcad_power_and_spice_calc / gemcad_analyze_touchstone / kicad_pcb_and_drc (when cad enabled)"
+        },
+        {
+          "kind": "workspace_glob",
+          "globs": ["spec/*.yaml", "datasheets/*.pdf"]
+        }
+      ],
+      "unanchored_stop": "[BLOCKED_SPEC_UNANCHORED]"
+    }
+  ]
+}

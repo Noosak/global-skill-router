@@ -4,7 +4,8 @@ Portable always-on `rules/AGENTS.md` routing extension that maps engineering tas
 
 ## Bundled Components
 
-- `rules/AGENTS.md`: Compact (`< 5,800` B, `< 400` chars/line) routing table covering systems languages, SIL/DST/HIL testing, RTOS/Linux, USB/SWD/JTAG debug, reverse engineering, TDD/unslop, and hardware/PCB workflows, plus multi-skill lifecycle chains.
+- `rules/AGENTS.md`: Compact (`< 2,000` B, `< 400` chars/line) routing table covering systems languages, SIL/DST/HIL testing, RTOS/Linux, USB/SWD/JTAG debug, reverse engineering, TDD/unslop, and hardware/PCB workflows, plus multi-skill lifecycle chains.
+- `kb_providers.json`: Centralized declarative registry mapping engineering domains to existing upstream MCP sources, local compile databases, bundled scripts, and raw workspace globs (consumed zero-hop by `diff_gate_triage.py --repo` / `--query`; projects may add optional repo-local `.kb_mounts.json`).
 
 Core engineering rigor and formal review routing live in `Noosak/architecture-review`. Machine-local credentialed integrations (such as self-hosted Gitea) remain local-only.
 
