@@ -3,7 +3,7 @@
 Keep every skill, rule, and helper script portable, deterministic, and free of machine-local assumptions:
 
 1. **Anti-Bloat & Line-Ending Ceilings**:
-   - Keep `rules/AGENTS.md` (if present) under `5,800` bytes and `< 400` chars per line.
+   - Keep `rules/AGENTS.md` (if present) under `900` bytes and `< 400` chars per line.
    - Keep every `.md` line under `600` chars and every `.py` file under `800` lines.
    - Keep strict LF (`\n`, zero `\r`) across `.md`, `.py`, `.sh`, `.ps1`, `.json`, `.toml`, `.yaml`, `.yml`, `.gitignore`, `LICENSE`, and `.githooks/*`.
 2. **Routing-First & Spec-Anchored Authoring**:
