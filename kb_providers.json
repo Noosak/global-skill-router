@@ -33,7 +33,7 @@
       "title": "ARM ADIv5/v6, RISC-V Debug Module & USB 2.0 Transport Sources",
       "match_paths": ["swd", "jtag", "adi", "dap", "rvdm", "riscv", "dmi", "sba", "usb", "winusb", "usbip"],
       "match_tokens": ["DPIDR", "DPACC", "APACC", "ORUNDETECT", "STICKYERR", "dtmcs", "dmistat", "sbcs", "progbuf", "wMaxPacketSize", "CMSIS"],
-      "query_tags": ["swd", "jtag", "adi", "adiv5", "adiv6", "rvdm", "riscv", "dmi", "sba", "progbuf", "cmsis-dap", "winusb", "usbip", "tinyusb"],
+      "query_tags": ["swd", "jtag", "adi", "adiv5", "adiv6", "rvdm", "riscv", "dmi", "sba", "progbuf", "cmsis-dap", "usb", "winusb", "usbip", "tinyusb"],
       "sources": [
         {
           "kind": "mcp_repo",
