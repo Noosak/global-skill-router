@@ -2,8 +2,8 @@
 
 > Core: `architecture-review/rules/AGENTS.md`. Index: `kb_providers.json`, `config/coarse_routes.toml`.
 
-- **Route first**: Before non-trivial design, audit, formal, or multi-file work, run `python -B <plugins_root>/scripts/_plugin_verifier.py --route --repo <dir> --query "<topic>"`, read the `1-3` matched `SKILL.md` cards, and prefer listed MCPs over web search or brute-force full-repo reads.
-- **Dispatch contract**: Pass matched `SKILL.md` paths and scope/tool guardrails (e.g. read-only, `python -B`) to subagents on disjoint slices; never duplicate full-repo reads across parent and child.
+- **Route first**: Before reading source files on non-trivial work, `read_file` 1-3 matching `SKILL.md` paths directly from `<skills>` (or run `scripts/_plugin_verifier.py --route --repo <dir> --query "<topic>"`), prefer listed MCPs over web search, and begin your final reply with `Skills: [...]`.
+- **Dispatch contract**: Pass matched `SKILL.md` paths and guardrails (read-only, `python -B`) to subagents on disjoint slices; never duplicate full-repo reads across parent and child.
 - **Demand-paged plugins**: If a needed plugin is disabled, output `[<dir>](customization://<dir>)` first to live-enable it.
 
 - **Rust / C / C++** (`systems-lang-dev`): `serena`, `docs_rs`, `compiler_explorer`, `fw_context`
