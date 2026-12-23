@@ -11,8 +11,8 @@
       "sources": [
         {
           "kind": "mcp_repo",
-          "plugin": "zephyr-linux-dev",
-          "server": "zephyr-linux-dev_deepwiki",
+          "plugin": "global-skill-router",
+          "server": "global-skill-router_deepwiki",
           "targets": ["smoltcp-rs/smoltcp", "tokio-rs/tokio", "crossbeam-rs/crossbeam"]
         },
         {
@@ -37,15 +37,15 @@
       "sources": [
         {
           "kind": "mcp_repo",
-          "plugin": "zephyr-linux-dev",
-          "server": "zephyr-linux-dev_deepwiki",
+          "plugin": "global-skill-router",
+          "server": "global-skill-router_deepwiki",
           "targets": ["probe-rs/probe-rs", "openocd-org/openocd", "hathach/tinyusb", "cherry-embedded/CherryUSB"]
         },
         {
           "kind": "mcp_tool",
-          "plugin": "embedded-debug-re",
-          "server": "embedded-debug-re_rea",
-          "detail": "inspect_pcap_capture / decode_signal_recording"
+          "plugin": "rea-re",
+          "server": "rea-re_rea",
+          "detail": "Optional (when rea-re enabled): inspect_pcap_capture / decode_signal_recording"
         },
         {
           "kind": "workspace_glob",
@@ -69,14 +69,14 @@
         },
         {
           "kind": "mcp_repo",
-          "plugin": "zephyr-linux-dev",
-          "server": "zephyr-linux-dev_deepwiki",
+          "plugin": "global-skill-router",
+          "server": "global-skill-router_deepwiki",
           "targets": ["espressif/esp-idf", "FreeRTOS/FreeRTOS-Kernel"]
         },
         {
           "kind": "local_compile_db",
           "plugin": "systems-lang-dev",
-          "servers": ["systems-lang-dev_serena", "zephyr-linux-dev_fw_context"],
+          "servers": ["systems-lang-dev_serena", "systems-lang-dev_fw_context"],
           "detail": "build/compile_commands.json & build/config/sdkconfig.h"
         },
         {
@@ -87,35 +87,63 @@
       "unanchored_stop": "[BLOCKED_SPEC_UNANCHORED]"
     },
     {
-      "id": "zephyr-and-linux-systems",
-      "title": "Zephyr RTOS, Devicetree & Linux Kernel/POSIX Sources",
-      "match_paths": ["zephyr", "dts", "Kconfig", "prj.conf", "ioctl", "netlink"],
-      "match_tokens": ["DEVICE_DT_INST_DEFINE", "DT_DRV_COMPAT", "k_work", "k_spinlock", "GFP_KERNEL", "EPROBE_DEFER", "nl80211"],
-      "query_tags": ["zephyr", "devicetree", "kconfig", "linux", "kernel", "posix", "driver", "usb-gadget"],
+      "id": "zephyr-rtos-systems",
+      "title": "Zephyr RTOS, Devicetree & Kconfig Sources",
+      "match_paths": ["zephyr", "dts", "Kconfig", "prj.conf", "west.yml"],
+      "match_tokens": ["DEVICE_DT_INST_DEFINE", "DT_DRV_COMPAT", "k_work", "k_spinlock"],
+      "query_tags": ["zephyr", "devicetree", "kconfig", "west", "native_sim"],
       "sources": [
         {
           "kind": "mcp_tool",
-          "plugin": "zephyr-linux-dev",
-          "server": "zephyr-linux-dev_zephyr_docs",
+          "plugin": "zephyr-dev",
+          "server": "zephyr-dev_zephyr_docs",
           "detail": "search_zephyr_knowledge_sources"
         },
         {
-          "kind": "mcp_tool",
-          "plugin": "zephyr-linux-dev",
-          "server": "zephyr-linux-dev_manpage",
-          "detail": "POSIX/Linux kernel manuals"
-        },
-        {
           "kind": "mcp_repo",
-          "plugin": "zephyr-linux-dev",
-          "server": "zephyr-linux-dev_deepwiki",
+          "plugin": "global-skill-router",
+          "server": "global-skill-router_deepwiki",
           "targets": ["zephyrproject-rtos/zephyr"]
         },
         {
           "kind": "local_compile_db",
-          "plugin": "zephyr-linux-dev",
-          "servers": ["zephyr-linux-dev_fw_context", "systems-lang-dev_serena"],
+          "plugin": "systems-lang-dev",
+          "servers": ["systems-lang-dev_fw_context", "systems-lang-dev_serena"],
           "detail": "compile_commands.json & build/zephyr/zephyr.dts"
+        }
+      ],
+      "unanchored_stop": "[BLOCKED_SPEC_UNANCHORED]"
+    },
+    {
+      "id": "linux-kernel-and-embedded",
+      "title": "Linux Kernel, Embedded Linux & POSIX Sources",
+      "match_paths": ["ioctl", "netlink", "openwrt", "buildroot", "Kbuild"],
+      "match_tokens": ["GFP_KERNEL", "EPROBE_DEFER", "nl80211", "devm_"],
+      "query_tags": ["linux", "kernel", "posix", "driver", "usb-gadget", "openwrt", "buildroot"],
+      "sources": [
+        {
+          "kind": "mcp_tool",
+          "plugin": "linux-dev",
+          "server": "linux-dev_manpage",
+          "detail": "POSIX/Linux kernel manuals"
+        },
+        {
+          "kind": "mcp_tool",
+          "plugin": "linux-dev",
+          "server": "linux-dev_linux_diagnostics",
+          "detail": "Read-only remote Linux host diagnostics"
+        },
+        {
+          "kind": "mcp_repo",
+          "plugin": "global-skill-router",
+          "server": "global-skill-router_deepwiki",
+          "targets": ["torvalds/linux", "u-boot/u-boot", "openwrt/openwrt", "buildroot/buildroot"]
+        },
+        {
+          "kind": "local_compile_db",
+          "plugin": "systems-lang-dev",
+          "servers": ["systems-lang-dev_serena", "systems-lang-dev_fw_context"],
+          "detail": "compile_commands.json"
         }
       ],
       "unanchored_stop": "[BLOCKED_SPEC_UNANCHORED]"
@@ -130,7 +158,7 @@
         {
           "kind": "local_compile_db",
           "plugin": "systems-lang-dev",
-          "servers": ["systems-lang-dev_serena", "zephyr-linux-dev_fw_context"],
+          "servers": ["systems-lang-dev_serena", "systems-lang-dev_fw_context"],
           "detail": "LSP symbols, callers & active #ifdefs"
         },
         {

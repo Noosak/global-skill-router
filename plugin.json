@@ -1,8 +1,8 @@
 {
   "name": "global-skill-router",
   "displayName": "Global Skill & MCP Auto-Router",
-  "version": "1.0.0",
-  "description": "Global always-on AGENTS.md routing table that automatically selects the right engineering skills and MCP tools by task intent without manual intervention.",
+  "version": "1.1.0",
+  "description": "Global always-on AGENTS.md routing table, kb_providers.json source registry, and shared deepwiki MCP hosting across engineering domains.",
   "author": "Noosak",
   "repository": "https://github.com/Noosak/global-skill-router"
 }
