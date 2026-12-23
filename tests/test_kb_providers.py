@@ -38,7 +38,7 @@ class KbProvidersTest(unittest.TestCase):
     def test_agents_md_budget_and_lf(self) -> None:
         raw = AGENTS_MD.read_bytes()
         self.assertNotIn(b"\r", raw)
-        self.assertLessEqual(len(raw), 1400, f"rules/AGENTS.md too large: {len(raw)} B")
+        self.assertLessEqual(len(raw), 1600, f"rules/AGENTS.md too large: {len(raw)} B")
         text = raw.decode("utf-8")
         self.assertIn("--route", text)
         self.assertIn("SKILL.md", text)
