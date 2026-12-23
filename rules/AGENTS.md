@@ -1,14 +1,14 @@
-# Domain MCP & Source Index
+# Domain MCP & Plugin Index
 
-> Core rules live in `architecture-review/rules/AGENTS.md`.
-> Authoritative source index: `global-skill-router/kb_providers.json` and `config/coarse_routes.toml`.
+> Core: `architecture-review/rules/AGENTS.md`. Index: `kb_providers.json`, `config/coarse_routes.toml`.
+> If a needed plugin below is disabled, output `[<dir>](customization://<dir>)` first so the user can live-enable it (no restart).
 
-- **Rust / C / C++**: `serena`, `docs_rs`, `compiler_explorer`, `fw_context`
-- **Formal**: `z3_smt` (`prove_property` / `prove_batch`)
-- **ESP-IDF / FreeRTOS**: `espressif_docs` (fallback: `deepwiki`), `fw_context`, `serena`
-- **Zephyr**: `zephyr_docs`, `deepwiki`, `fw_context`
-- **Linux**: `manpage`, `linux_diagnostics`, `deepwiki`
-- **USB / SWD / JTAG**: `deepwiki` (probe-rs/tinyusb), optional `rea-re`
-- **Reverse Engineering**: `rea` (demand-paged `rea-re` plugin)
-- **Hardware / PCB**: `z3_smt`, `hardware-pcb-dev/scripts/*`
-- **General libs**: `context7`
+- **Rust / C / C++** (`systems-lang-dev`): `serena`, `docs_rs`, `compiler_explorer`, `fw_context`
+- **Formal** (`formal-verification`): `z3_smt`
+- **ESP-IDF / FreeRTOS** (`esp-idf-freertos-dev`): `espressif_docs` (fallback `deepwiki`), `fw_context`
+- **Zephyr** (`zephyr-dev`): `zephyr_docs`, `deepwiki`, `fw_context`
+- **Linux** (`linux-dev`): `manpage`, `linux_diagnostics`, `deepwiki`
+- **USB / SWD / JTAG** (`embedded-usb-debug`): `deepwiki` (probe-rs/tinyusb)
+- **Reverse Eng** (`rea-re`): `rea`
+- **Hardware / PCB** (`hardware-pcb-dev`): `z3_smt`, `scripts/*`
+- **General libs** (`context7`): `context7`
