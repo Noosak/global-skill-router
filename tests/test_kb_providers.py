@@ -38,8 +38,12 @@ class KbProvidersTest(unittest.TestCase):
     def test_agents_md_budget_and_lf(self) -> None:
         raw = AGENTS_MD.read_bytes()
         self.assertNotIn(b"\r", raw)
-        self.assertLess(len(raw), 2000, f"rules/AGENTS.md too large: {len(raw)} B")
-        max_line = max((len(line) for line in raw.decode("utf-8").splitlines()), default=0)
+        self.assertLessEqual(len(raw), 1400, f"rules/AGENTS.md too large: {len(raw)} B")
+        text = raw.decode("utf-8")
+        self.assertIn("--route", text)
+        self.assertIn("SKILL.md", text)
+        self.assertIn("customization://", text)
+        max_line = max((len(line) for line in text.splitlines()), default=0)
         self.assertLess(max_line, 400, f"line too long: {max_line} chars")
 
 

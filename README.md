@@ -1,6 +1,6 @@
 # Global Skill & MCP Router Plugin
 
-Portable `rules/AGENTS.md` routing index (`<= 900` B) mapping engineering domains to installed skills and MCP servers, plus shared `deepwiki` MCP hosting across domains.
+Portable `rules/AGENTS.md` routing index (`<= 1,400` B) mapping engineering domains to installed skills and MCP servers, plus shared `deepwiki` MCP hosting across domains.
 
 - `rules/AGENTS.md`: Preferred domain MCP table and pointer to `kb_providers.json` + `config/coarse_routes.toml`.
 - `kb_providers.json`: Declarative registry mapping domains to upstream MCP sources, local compile databases, and raw workspace globs.
