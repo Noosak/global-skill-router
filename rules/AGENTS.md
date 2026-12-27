@@ -11,7 +11,7 @@
 - **ESP-IDF / FreeRTOS** (`esp-idf-freertos-dev`): `espressif_docs` (fallback `deepwiki`), `fw_context`
 - **Zephyr** (`zephyr-dev`): `zephyr_docs`, `deepwiki`, `fw_context`
 - **Linux** (`linux-dev`): `manpage`, `linux_diagnostics`, `deepwiki`
-- **Protocols (USB / SWD / JTAG)** (`protocol-engineering`): `deepwiki` (probe-rs/tinyusb/CherryUSB)
+- **Protocols (USB / ADI / RVDM / SDI)** (`protocol-engineering`): `deepwiki` (probe-rs/tinyusb/CherryUSB)
 - **Embedded Core (DMA / Clocking)** (`embedded-core`): `deepwiki`
 - **Reverse Eng** (`rea-re`): `rea`
 - **Hardware / PCB** (`hardware-pcb-dev`): `z3_smt`, `scripts/*`
