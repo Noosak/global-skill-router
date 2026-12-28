@@ -4,7 +4,7 @@
 
 - **Route first**: Prefer listed MCPs below over web search (optional keyword route: `scripts/_plugin_verifier.py --route --repo <dir> --query "<topic>"`).
 - **Dispatch contract**: Keep design, synthesis, and final verification on main; delegate disjoint slices (`flash` narrow, `inherit` deep) with `SKILL.md` paths + guardrails (read-only, `python -B`), zero duplicate full-repo reads.
-- **Local offload**: On 100+ raw docs or huge logs/BOMs/component trees, propose on-demand 4B-8B map-reduce (`scripts/local_map_reduce.py`, fail-fast, no downgrade).
+- **Local offload**: On 100+ raw docs or huge logs/BOMs/component trees, propose on-demand 9B map-reduce (`scripts/local_map_reduce.py`, fail-fast, no downgrade).
 - **Demand-paged plugins**: If a needed plugin is disabled, output `[<dir>](customization://<dir>)` first to live-enable it.
 
 - **Rust / C / C++** (`systems-lang-dev`): `serena`, `docs_rs`, `compiler_explorer`, `fw_context`
