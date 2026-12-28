@@ -3,7 +3,8 @@
 > Core: `architecture-review/rules/AGENTS.md`. Index: `kb_providers.json`, `config/coarse_routes.toml`.
 
 - **Route first**: Prefer listed MCPs below over web search (optional keyword route: `scripts/_plugin_verifier.py --route --repo <dir> --query "<topic>"`).
-- **Dispatch contract**: Keep design, synthesis, and final verification on the main thread; delegate bounded disjoint slices to lighter-tier subagents (`flash` for narrow/high-volume slices, `inherit` for deep reasoning) with matched `SKILL.md` paths and guardrails (read-only, `python -B`), never duplicating full-repo reads across parent and child.
+- **Dispatch contract**: Keep design, synthesis, and final verification on main; delegate disjoint slices (`flash` narrow, `inherit` deep) with `SKILL.md` paths + guardrails (read-only, `python -B`), zero duplicate full-repo reads.
+- **Local offload**: On 100+ raw docs or huge logs/BOMs/component trees, explicitly propose local ~4B preprocessing instead of burning cloud tokens.
 - **Demand-paged plugins**: If a needed plugin is disabled, output `[<dir>](customization://<dir>)` first to live-enable it.
 
 - **Rust / C / C++** (`systems-lang-dev`): `serena`, `docs_rs`, `compiler_explorer`, `fw_context`
