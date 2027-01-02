@@ -16,4 +16,5 @@
 - **Embedded Core (DMA / Clocking)** (`embedded-core`): `deepwiki`
 - **Reverse Eng** (`rea-re`): `rea`
 - **Hardware / PCB** (`hardware-pcb-dev`): `z3_smt`, `scripts/*`
+- **Git / Issues / PRs** (`gitea-ops`): `gitea`
 - **General libs** (`context7`): `context7`
